@@ -6,8 +6,8 @@
     <title>محل أبو عدنان للملابس النسائية</title>
 
     <!-- تحسينات محركات البحث ومظهر الهواتف -->
-    <meta name="description" content="محل أبو عدنان للملابس النسائية - أرقى أزياء وموضة الملبوسات والفساتين النسائية">
-    <meta name="theme-color" content="#120a1f">
+    <meta name="description" content="محل أبو عدنان للملابس النسائية - أرقى أزياء وموضة الملبوسات النسائية">
+    <meta name="theme-color" content="#2a1d24">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -19,7 +19,7 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- CSS الرئيسي المتناسق للجوال واللابتوب -->
+    <!-- CSS الرئيسي -->
     <link rel="stylesheet" href="style.css">
 
     <!-- مكتبة Supabase -->
@@ -27,182 +27,132 @@
 </head>
 <body>
 
-    <!-- عناصر إضاءة خلفية سينمائية للشاشات الكبيرة واللابتوب -->
-    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
+    <main class="card-page">
+        <article class="single-card">
 
-    <!-- شريط علوي أنيق يظهر على اللابتوب والشاشات الكبيرة -->
-    <header class="desktop-navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <div class="nav-logo">
-                    <!-- لوجو المحل الفاخر بلمسات ذهبية -->
-                    <img src="logo.png" alt="شعار محل أبو عدنان" class="nav-logo-img">
+            <!-- الغلاف العلوي مع زر المشاركة العائم -->
+            <div class="cover-banner">
+                <div class="cover-pattern" aria-hidden="true">
+                    <img src="logo.png" alt="" class="cover-watermark">
                 </div>
-                <div class="nav-title-group">
-                    <span class="nav-title">محل أبو عدنان</span>
-                    <span class="nav-subtitle">أرقى أزياء وموضة الملبوسات النسائية</span>
-                </div>
-            </div>
-            <div class="nav-actions">
-                <div class="status-badge store-status-indicator" id="nav-status-badge">
-                    <span class="status-dot"></span>
-                    <span class="status-text">مفتوح حالياً</span>
-                </div>
-                <button type="button" class="nav-share-btn" id="nav-share-btn">
-                    <i class="fa-solid fa-share-nodes"></i>
-                    <span>مشاركة الرابط</span>
+                <button type="button" class="top-share-btn" id="top-share-btn" aria-label="مشاركة الصفحة" title="مشاركة الرابط">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
                 </button>
             </div>
-        </div>
-    </header>
 
-    <!-- الحاوية الرئيسية للموقع -->
-    <main class="site-wrapper">
-        <div class="portal-grid">
+            <!-- الشعار الدائري المتداخل -->
+            <div class="avatar-section">
+                <div class="avatar-circle">
+                    <img src="logo.png" alt="شعار محل أبو عدنان" class="avatar-logo">
+                </div>
+            </div>
 
-            <!-- العمود الأول (اليمين): هوية المحل والنبذة وأوقات العمل والتوصيل -->
-            <aside class="profile-card">
-                <div class="profile-header">
-                    <div class="logo-wrapper">
-                        <div class="logo-icon boutique-logo-icon">
-                            <!-- لوجو المحل الرسمي في الدائرة بلمسات ذهبية راقية -->
-                            <img src="logo.png" alt="شعار محل أبو عدنان" class="store-logo-img">
-                        </div>
-                    </div>
-                    <h1>محل أبو عدنان</h1>
-                    <span class="tagline">أرقى أزياء وموضة الملبوسات النسائية</span>
-                    
-                    <div class="mobile-only status-badge store-status-indicator" id="mobile-status-badge">
+            <!-- هوية المحل والنص الترحيبي -->
+            <header class="identity-section">
+                <h1>محل أبو عدنان</h1>
+                <p class="tagline">أرقى أزياء وموضة الملبوسات النسائية</p>
+                <p class="bio-text" id="bio-text">جاري تحميل البيانات...</p>
+
+                <!-- شارة حالة المحل التفاعلية + خدمة التوصيل -->
+                <div class="quick-badges">
+                    <span class="status-pill store-status-indicator" id="working-hours-status">
                         <span class="status-dot"></span>
                         <span class="status-text">مفتوح حالياً</span>
-                    </div>
-
-                    <p class="bio-text" id="bio-text">جاري تحميل البيانات...</p>
-                </div>
-
-                <!-- بطاقة أوقات العمل بتصميم راقٍ وتفاعلي حسب الوقت الفعلي -->
-                <div class="working-hours-card">
-                    <div class="hours-header">
-                        <h4>أوقات دوام الفروع</h4>
-                        <span class="open-status store-status-indicator" id="working-hours-status">
-                            <span class="status-dot"></span>
-                            <span class="status-text">مفتوح حالياً</span>
-                        </span>
-                    </div>
-                    <div class="hours-list">
-                        <div class="hour-row" id="saturday-thursday-row">
-                            <span class="period-name">السبت – الخميس</span>
-                            <span class="period-time">10:00 صباحاً – 10:00 مساءً</span>
-                        </div>
-                        <div class="hour-row" id="friday-row">
-                            <span class="period-name">يوم الجمعة</span>
-                            <span class="period-time">4:00 عصراً – 10:00 مساءً</span>
-                        </div>
-                    </div>
-                    <p class="hours-note" id="hours-live-note">فترة واحدة متواصلة طوال اليوم لخدمتكم</p>
-                </div>
-
-                <!-- بطاقة خدمة التوصيل الأنيقة -->
-                <div class="delivery-card">
-                    <div class="delivery-icon-box">
+                    </span>
+                    <span class="delivery-pill">
                         <i class="fa-solid fa-truck-fast"></i>
+                        <span>يوجد لدينا خدمة توصيل</span>
+                    </span>
+                </div>
+            </header>
+
+            <!-- زر حفظ جهة الاتصال الأسود (مطابق لتصميم الصورة) -->
+            <div class="primary-cta-wrap">
+                <button type="button" id="save-contact-btn" class="save-contact-btn">
+                    حفظ جهة الاتصال
+                </button>
+            </div>
+
+            <!-- شبكة أيقونات التواصل الاجتماعي العصرية بظلالها -->
+            <section class="social-apps-section" aria-label="قنوات التواصل">
+                <div class="social-apps-grid">
+                    <a href="tel:+967778325832" id="phone-link" class="app-icon-item">
+                        <span class="app-tile tile-phone">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <span class="app-label">اتصال</span>
+                    </a>
+
+                    <a href="#" id="whatsapp-link" target="_blank" rel="noopener noreferrer" class="app-icon-item">
+                        <span class="app-tile tile-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </span>
+                        <span class="app-label">واتساب</span>
+                    </a>
+
+                    <a href="#" id="facebook-link" target="_blank" rel="noopener noreferrer" class="app-icon-item">
+                        <span class="app-tile tile-facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </span>
+                        <span class="app-label">فيسبوك</span>
+                    </a>
+
+                    <a href="#" id="instagram-link" target="_blank" rel="noopener noreferrer" class="app-icon-item">
+                        <span class="app-tile tile-instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </span>
+                        <span class="app-label">إنستغرام</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- قسم أوقات الدوام والفروع بشكل مرتب وموحد داخل نفس الواجهة -->
+            <section class="info-panels" aria-label="معلومات الفروع والدوام">
+                <div class="info-box hours-box">
+                    <div class="info-box-head">
+                        <span class="info-box-title">أوقات العمل</span>
+                        <span class="hours-live-note" id="hours-live-note"></span>
                     </div>
-                    <div class="delivery-content">
-                        <strong>يوجد لدينا خدمة توصيل</strong>
-                        <span>خدمة التوصيل السريع متوفرة لكافة الطلبات والمناطق</span>
+                    <div class="hours-rows">
+                        <div class="hour-item" id="saturday-thursday-row">
+                            <span>السبت – الخميس</span>
+                            <strong>10:00 صباحاً – 10:00 مساءً</strong>
+                        </div>
+                        <div class="hour-item" id="friday-row">
+                            <span>يوم الجمعة</span>
+                            <strong>4:00 عصراً – 10:00 مساءً</strong>
+                        </div>
                     </div>
                 </div>
-            </aside>
 
-            <!-- العمود الثاني (اليسار): قنوات التواصل والفروع ومشاركة الرابط في الأسفل -->
-            <section class="content-hub">
-
-                <!-- 1. قسم قنوات التواصل السريعة بأزرار عصرية وظلال أنيقة -->
-                <div class="hub-section">
-                    <div class="section-header">
-                        <div class="section-title">
-                            <h3>قنوات التواصل والطلب السريع</h3>
-                        </div>
-                        <span class="section-note">اختر وسيلة التواصل الأنسب لك للرد والاستفسار المباشر</span>
-                    </div>
-
-                    <div class="links-grid">
-                        <!-- زر الواتساب العصري بظل زمردي ناعم -->
-                        <a href="#" id="whatsapp-link" target="_blank" rel="noopener noreferrer" class="link-btn modern-btn whatsapp-btn">
-                            <span class="btn-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                            <div class="btn-info">
-                                <span class="btn-text">تواصل عبر الواتساب</span>
-                                <span class="btn-desc">محادثة وطلب وحجز فوري</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-left arrow-icon"></i>
-                        </a>
-
-                        <!-- زر إنستغرام بظل وردي جذاب -->
-                        <a href="#" id="instagram-link" target="_blank" rel="noopener noreferrer" class="link-btn modern-btn instagram-btn">
-                            <span class="btn-icon"><i class="fa-brands fa-instagram"></i></span>
-                            <div class="btn-info">
-                                <span class="btn-text">حسابنا على إنستغرام</span>
-                                <span class="btn-desc">كولكشن وصور وفيديوهات الموديلات</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-left arrow-icon"></i>
-                        </a>
-
-                        <!-- زر فيسبوك بظل أزرق ملكي -->
-                        <a href="#" id="facebook-link" target="_blank" rel="noopener noreferrer" class="link-btn modern-btn facebook-btn">
-                            <span class="btn-icon"><i class="fa-brands fa-facebook-f"></i></span>
-                            <div class="btn-info">
-                                <span class="btn-text">صفحتنا على فيسبوك</span>
-                                <span class="btn-desc">متابعة العروض وجديد الأزياء</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-left arrow-icon"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. قسم فروع المحل -->
-                <div class="hub-section branches-section" aria-label="فروع المحل">
-                    <div class="section-header branches-header">
-                        <div class="section-title">
-                            <h3>فروعنا المتاحة لزيارتكم</h3>
-                        </div>
+                <div class="info-box branches-box">
+                    <div class="info-box-head">
+                        <span class="info-box-title">فروعنا</span>
                         <span class="branches-count" id="branches-count"></span>
                     </div>
-
                     <ul id="branches-list" class="branches-list">
                         <li class="loading-skeleton">جاري تحميل الفروع...</li>
                     </ul>
                 </div>
-
-                <!-- 3. زر مشاركة رابط المحل في الأسفل تحت الفروع تماماً -->
-                <div class="share-bottom-wrapper">
-                    <button id="share-btn" type="button" class="modern-share-btn">
-                        <div class="share-btn-content">
-                            <span class="share-icon-box"><i class="fa-solid fa-share-nodes"></i></span>
-                            <div class="share-btn-text">
-                                <span class="share-btn-title">مشاركة رابط الموقع</span>
-                                <span class="share-btn-subtitle">انسخ الرابط وشاركه مع الأهل والأصدقاء للتعرف على فروعنا</span>
-                            </div>
-                        </div>
-                        <span class="share-action-pill"><i class="fa-solid fa-copy"></i> نسخ الرابط</span>
-                    </button>
-                </div>
-
             </section>
 
-        </div>
+            <!-- أزرار أسفل الواجهة (مشاركة رابط المحل + اسم المتجر) مطابقة للصورة -->
+            <footer class="bottom-pills">
+                <button type="button" id="share-btn" class="bottom-pill-btn">
+                    مشاركة رابط المحل
+                </button>
+                <div class="brand-foot-pill">
+                    © محل أبو عدنان
+                </div>
+            </footer>
+
+        </article>
     </main>
 
-    <!-- تذييل الموقع -->
-    <footer class="site-footer">
-        <p>© محل أبو عدنان للملابس النسائية - جميع الحقوق محفوظة</p>
-    </footer>
-
-    <!-- إشعار نسخ الرابط -->
+    <!-- إشعار النسخ أو الحفظ -->
     <div id="toast" class="toast" role="status" aria-live="polite">
         <i class="fa-solid fa-circle-check"></i>
-        <span>تم نسخ رابط المحل بنجاح!</span>
+        <span id="toast-message">تم نسخ رابط المحل بنجاح!</span>
     </div>
 
     <script src="script.js"></script>

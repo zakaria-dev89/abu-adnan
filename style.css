@@ -1,23 +1,19 @@
 /* ==========================================================================
-   محل أبو عدنان للملابس النسائية - CSS عصري متجاوب وشامل للجوال واللابتوب
+   محل أبو عدنان للملابس النسائية - واجهة واحدة أنيقة مطابقة للتصميم المرجعي
    ========================================================================== */
 
-/* 1. المتغيرات والتجهيزات الأساسية */
 :root {
-    --bg-dark: #0f0a17;
-    --bg-card: rgba(22, 14, 38, 0.85);
+    --bg-outer: #f1e5ea;
+    --bg-surface: #fbf2f5;
+    --bg-white-soft: rgba(255, 255, 255, 0.78);
+    --text-dark: #121016;
+    --text-body: #4a4250;
+    --text-muted: #766c7d;
     --gold-primary: #d4af37;
-    --gold-light: #f7edc4;
-    --gold-glow: rgba(212, 175, 55, 0.28);
-    --cyan-accent: #00f0ff;
-    --cyan-glow: rgba(0, 240, 255, 0.35);
-    --text-white: #ffffff;
-    --text-light: #e2e8f0;
-    --text-muted: #94a3b8;
-    --border-card: 1px solid rgba(212, 175, 55, 0.22);
-    --radius-card: 24px;
-    --radius-btn: 18px;
-    --transition-smooth: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --black-cta: #0a0a0d;
+    --shadow-soft: 0 8px 22px rgba(32, 18, 28, 0.08);
+    --shadow-pill: 0 6px 18px rgba(0, 0, 0, 0.09);
+    --transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 * {
@@ -34,838 +30,512 @@ html {
 }
 
 body {
-    background-color: var(--bg-dark);
-    background-image: 
-        radial-gradient(circle at 50% 0%, #291642 0%, transparent 55%),
-        radial-gradient(circle at 100% 100%, #1a0f2e 0%, transparent 50%),
-        linear-gradient(180deg, #12091e 0%, #0a0512 100%);
-    background-attachment: fixed;
-    color: var(--text-light);
+    background: linear-gradient(160deg, #f5e9ee 0%, #efe1e7 50%, #f7eff2 100%);
+    color: var(--text-dark);
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
     overflow-x: hidden;
-    position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* شريط تمرير أنيق للمتصفح على اللابتوب */
-::-webkit-scrollbar {
-    width: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #0f0a17;
-}
-::-webkit-scrollbar-thumb {
-    background: #2b1b42;
-    border-radius: 10px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #46286f;
-}
-
 /* ==========================================================================
-   2. الإضاءات الخلفية السينمائية
+   1. حاوية الواجهة الواحدة (ملء الشاشة على الجوال، وأنيقة متمركزة على اللابتوب)
    ========================================================================== */
-.bg-glow {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.42;
-}
-
-.bg-glow-1 {
-    top: -100px;
-    right: 5%;
-    width: 480px;
-    height: 480px;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, transparent 70%);
-}
-
-.bg-glow-2 {
-    bottom: -80px;
-    left: 5%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(225, 48, 108, 0.18) 0%, transparent 70%);
-}
-
-.bg-glow-3 {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(82, 33, 145, 0.18) 0%, transparent 70%);
-}
-
-/* ==========================================================================
-   3. الشريط العلوي (يظهر على اللابتوب والشاشات الكبيرة)
-   ========================================================================== */
-.desktop-navbar {
-    display: none;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.card-page {
     width: 100%;
-    background: rgba(15, 10, 23, 0.88);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.45);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
 }
 
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 13px 24px;
+.single-card {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-surface);
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    position: relative;
+}
+
+/* ==========================================================================
+   2. الغلاف العلوي وزر المشاركة العائم
+   ========================================================================== */
+.cover-banner {
+    width: 100%;
+    height: 145px;
+    background: linear-gradient(135deg, #25171e 0%, #442b36 55%, #1d1318 100%);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cover-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 40%, rgba(212, 175, 55, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(255, 220, 230, 0.12) 0%, transparent 50%);
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
+    padding: 0 28px;
 }
 
-.nav-brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+.cover-watermark {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    opacity: 0.22;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
 }
 
-.nav-logo {
-    width: 44px;
-    height: 44px;
+.top-share-btn {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: 16px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(26, 17, 43, 0.95) 100%);
-    border: 1.5px solid var(--gold-primary);
+    background: #ffffff;
+    color: var(--text-dark);
+    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-}
-
-.nav-logo-img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.4));
-}
-
-.nav-title-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.nav-title {
-    color: var(--gold-light);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-}
-
-.nav-subtitle {
-    color: var(--text-muted);
-    font-size: 12px;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.nav-share-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 18px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(30, 16, 48, 0.8) 100%);
-    border: 1.5px solid var(--gold-primary);
-    color: var(--gold-light);
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 16px;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(212, 175, 55, 0.2);
-    transition: var(--transition-smooth);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+    z-index: 5;
 }
 
-.nav-share-btn:hover {
-    background: var(--gold-primary);
-    color: #0f0a17;
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
-    transform: translateY(-2px);
+.top-share-btn:active {
+    transform: scale(0.94);
 }
 
 /* ==========================================================================
-   4. الحاوية والشبكة العامة للموقع
+   3. الشعار الدائري المتداخل
    ========================================================================== */
-.site-wrapper {
+.avatar-section {
+    margin-top: -62px;
     position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 25px max(14px, env(safe-area-inset-left));
+    z-index: 4;
+    margin-bottom: 14px;
 }
 
-.portal-grid {
+.avatar-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #1a181e 0%, #070709 100%);
+    border: 5px solid var(--bg-surface);
     display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    transition: var(--transition);
+}
+
+.avatar-logo {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.45));
 }
 
 /* ==========================================================================
-   5. بطاقة الهوية والنبذة وأوقات العمل (العمود الأيمن)
+   4. الهوية، العنوان، والشارات التفاعلية
    ========================================================================== */
-.profile-card {
-    background: var(--bg-card);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: var(--border-card);
-    border-radius: var(--radius-card);
-    padding: 24px 20px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(212, 175, 55, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    animation: fadeInCard 0.5s ease-out;
-}
-
-.profile-header {
+.identity-section {
+    width: 100%;
+    padding: 0 24px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 6px;
 }
 
-.logo-wrapper {
-    position: relative;
-    display: inline-flex;
-    margin-bottom: 12px;
+.identity-section h1 {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--text-dark);
+    letter-spacing: -0.3px;
 }
 
-.boutique-logo-icon {
-    width: 88px;
-    height: 88px;
-    background: radial-gradient(circle, rgba(32, 18, 52, 0.95) 0%, rgba(18, 10, 28, 0.98) 100%);
-    border: 2px solid var(--gold-primary);
-    border-radius: 50%;
+.identity-section .tagline {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-body);
+}
+
+.identity-section .bio-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 92%;
+    margin-top: 2px;
+}
+
+.quick-badges {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 0 30px rgba(212, 175, 55, 0.35), inset 0 0 15px rgba(212, 175, 55, 0.15);
-    transition: var(--transition-smooth);
+    gap: 8px;
+    margin-top: 8px;
 }
 
-.store-logo-img {
-    width: 66px;
-    height: 66px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
-    transition: transform 0.3s ease;
-}
-
-.logo-wrapper:hover .store-logo-img {
-    transform: scale(1.06) rotate(3deg);
-}
-
-.profile-header h1 {
-    color: var(--gold-light);
-    font-size: 25px;
-    font-weight: 800;
-    margin-bottom: 5px;
-    text-shadow: 0 2px 14px rgba(212, 175, 55, 0.35);
-}
-
-.profile-header .tagline {
-    display: inline-block;
-    color: var(--gold-primary);
-    font-size: 13.5px;
-    font-weight: 700;
-    background-color: rgba(212, 175, 55, 0.12);
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    padding: 4px 14px;
-    border-radius: 30px;
-    margin-bottom: 10px;
-}
-
-.status-badge {
+.status-pill {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 12px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 8px;
+    font-size: 12.5px;
     font-weight: 700;
-    transition: var(--transition-smooth);
+    padding: 5px 13px;
+    border-radius: 999px;
+    transition: var(--transition);
 }
 
-/* حالة المتجر: مفتوح حالياً */
-.status-badge.status-open,
-.open-status.status-open {
-    color: #86efac;
+.status-pill.status-open {
+    color: #15803d;
     background: rgba(34, 197, 94, 0.14);
     border: 1px solid rgba(34, 197, 94, 0.35);
 }
 
-.status-badge.status-open .status-dot,
-.open-status.status-open .status-dot {
-    background-color: #22c55e;
-    box-shadow: 0 0 10px #22c55e;
-    animation: pulseGreenDot 2s infinite;
+.status-pill.status-open .status-dot {
+    background-color: #16a34a;
+    box-shadow: 0 0 8px rgba(22, 163, 74, 0.7);
+    animation: pulseGreen 2s infinite;
 }
 
-/* حالة المتجر: مغلق حالياً */
-.status-badge.status-closed,
-.open-status.status-closed {
-    color: #fca5a5;
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.35);
+.status-pill.status-closed {
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.13);
+    border: 1px solid rgba(239, 68, 68, 0.32);
 }
 
-.status-badge.status-closed .status-dot,
-.open-status.status-closed .status-dot {
-    background-color: #ef4444;
-    box-shadow: 0 0 10px #ef4444;
-    animation: pulseRedDot 2s infinite;
+.status-pill.status-closed .status-dot {
+    background-color: #dc2626;
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.65);
+    animation: pulseRed 2s infinite;
 }
 
 .status-dot {
-    width: 7.5px;
-    height: 7.5px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     flex-shrink: 0;
 }
 
-@keyframes pulseGreenDot {
-    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px #22c55e; }
-    50% { opacity: 0.45; transform: scale(0.85); box-shadow: 0 0 3px #22c55e; }
+@keyframes pulseGreen {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
 }
 
-@keyframes pulseRedDot {
-    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px #ef4444; }
-    50% { opacity: 0.45; transform: scale(0.85); box-shadow: 0 0 3px #ef4444; }
+@keyframes pulseRed {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
 }
 
-.profile-header .bio-text {
-    color: var(--text-light);
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin-top: 4px;
-    text-align: center;
-}
-
-/* ==========================================================================
-   6. بطاقة أوقات العمل بتصميم راقٍ وبدون أيقونات مكدسة
-   ========================================================================== */
-.working-hours-card {
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 18px;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.hours-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-}
-
-.hours-header h4 {
-    color: var(--gold-light);
-    font-size: 14.5px;
-    font-weight: 800;
-}
-
-.open-status {
+.delivery-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 11.5px;
-    padding: 3px 11px;
-    border-radius: 16px;
+    font-size: 12.5px;
     font-weight: 700;
-    transition: var(--transition-smooth);
+    color: #6b4e16;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 5px 13px;
+    border-radius: 999px;
 }
 
-.hour-row.active-today {
-    border-color: rgba(212, 175, 55, 0.35);
-    background: rgba(212, 175, 55, 0.08);
+.delivery-pill i {
+    font-size: 12px;
+    color: #9a701c;
 }
 
-.hours-list {
+/* ==========================================================================
+   5. زر حفظ جهة الاتصال الأسود (Save Contact)
+   ========================================================================== */
+.primary-cta-wrap {
+    width: 100%;
+    padding: 20px 24px 10px;
+}
+
+.save-contact-btn {
+    width: 100%;
+    height: 54px;
+    border-radius: 999px;
+    background-color: var(--black-cta);
+    color: #ffffff;
+    border: none;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(10, 10, 13, 0.24);
+    transition: var(--transition);
+}
+
+.save-contact-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   6. شبكة أيقونات التواصل العصرية بظلالها
+   ========================================================================== */
+.social-apps-section {
+    width: 100%;
+    padding: 18px 20px 10px;
+}
+
+.social-apps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 20px;
+}
+
+.app-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-dark);
+    width: 72px;
+    transition: var(--transition);
+}
+
+.app-tile {
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #ffffff;
+    transition: var(--transition);
+}
+
+/* ألوان وظلال الأيقونات مطابقة للصورة */
+.tile-phone {
+    background: linear-gradient(180deg, #5ef577 0%, #19c742 100%);
+    box-shadow: 0 10px 20px rgba(25, 199, 66, 0.28);
+}
+
+.tile-whatsapp {
+    background: linear-gradient(180deg, #4df56e 0%, #12bd3a 100%);
+    box-shadow: 0 10px 20px rgba(18, 189, 58, 0.28);
+}
+
+.tile-facebook {
+    background: linear-gradient(180deg, #3294ff 0%, #0966e2 100%);
+    box-shadow: 0 10px 20px rgba(9, 102, 226, 0.28);
+}
+
+.tile-instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    box-shadow: 0 10px 20px rgba(214, 36, 159, 0.28);
+}
+
+.app-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-body);
+    text-align: center;
+}
+
+.app-icon-item:active .app-tile {
+    transform: scale(0.94);
+}
+
+/* ==========================================================================
+   7. صناديق أوقات العمل والفروع المرتبة بدون ازدحام أيقونات
+   ========================================================================== */
+.info-panels {
+    width: 100%;
+    padding: 16px 24px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-box {
+    background: var(--bg-white-soft);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    padding: 15px 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.info-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(18, 16, 22, 0.07);
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.info-box-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.hours-live-note {
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.hours-rows {
     display: flex;
     flex-direction: column;
     gap: 7px;
 }
 
-.hour-row {
+.hour-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 9px 12px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
-    transition: var(--transition-smooth);
-}
-
-.hour-row:hover {
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.hour-row .period-name {
-    color: var(--gold-light);
     font-size: 13px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(251, 242, 245, 0.7);
+    color: var(--text-body);
+    gap: 8px;
+}
+
+.hour-item strong {
+    color: var(--text-dark);
     font-weight: 700;
 }
 
-.hour-row .period-time {
-    color: var(--text-light);
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.highlight-row {
-    border-color: rgba(212, 175, 55, 0.28);
-    background: rgba(212, 175, 55, 0.06);
-}
-
-.hours-note {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    text-align: center;
-    margin-top: 2px;
-}
-
-/* بطاقة خدمة التوصيل الأنيقة */
-.delivery-card {
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(32, 18, 50, 0.88) 100%);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    border-radius: 16px;
-    padding: 13px 16px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    transition: var(--transition-smooth);
-}
-
-.delivery-card:hover {
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(42, 24, 65, 0.92) 100%);
-    border-color: var(--gold-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 4px 15px rgba(212, 175, 55, 0.2);
-}
-
-.delivery-icon-box {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: rgba(212, 175, 55, 0.2);
-    border: 1px solid var(--gold-primary);
-    color: var(--gold-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    flex-shrink: 0;
-}
-
-.delivery-content {
-    display: flex;
-    flex-direction: column;
-    text-align: right;
-}
-
-.delivery-content strong {
-    color: var(--gold-light);
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.delivery-content span {
-    color: var(--text-light);
-    font-size: 12px;
-    margin-top: 2px;
-}
-
-/* ==========================================================================
-   7. مركز المحتوى (أزرار التواصل + الفروع + زر المشاركة بالأسفل)
-   ========================================================================== */
-.content-hub {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    flex: 1;
-}
-
-.hub-section {
-    background: var(--bg-card);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: var(--border-card);
-    border-radius: var(--radius-card);
-    padding: 24px 22px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(212, 175, 55, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    animation: fadeInCard 0.6s ease-out;
-}
-
-.section-header {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.section-title h3 {
-    color: var(--gold-light);
-    font-size: 17.5px;
-    font-weight: 800;
-}
-
-.section-note {
-    color: var(--text-muted);
-    font-size: 12.5px;
-}
-
-/* ==========================================================================
-   8. الأزرار العصرية مع الظلال الاحترافية الفخمة
-   ========================================================================== */
-.links-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.modern-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 64px;
-    padding: 14px 20px;
-    border-radius: var(--radius-btn);
-    text-decoration: none;
-    color: var(--text-white);
-    cursor: pointer;
-    user-select: none;
-    width: 100%;
-    transition: var(--transition-smooth);
-}
-
-.modern-btn .btn-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    font-size: 22px;
-    flex-shrink: 0;
-    transition: transform 0.25s ease;
-}
-
-.modern-btn .btn-info {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    text-align: right;
-    margin: 0 14px;
-}
-
-.modern-btn .btn-text {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -0.2px;
-}
-
-.modern-btn .btn-desc {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.7);
-    margin-top: 2px;
-}
-
-.modern-btn .arrow-icon {
-    font-size: 14px;
-    opacity: 0.75;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-    flex-shrink: 0;
-}
-
-/* 1) زر الواتساب العصري - ظل زمردي مميز */
-.whatsapp-btn {
-    background: linear-gradient(135deg, rgba(37, 211, 102, 0.16) 0%, rgba(18, 38, 25, 0.88) 100%);
-    border: 1.5px solid rgba(37, 211, 102, 0.55);
-    box-shadow: 
-        0 12px 28px rgba(0, 0, 0, 0.45),
-        0 6px 16px rgba(37, 211, 102, 0.25);
-}
-
-.whatsapp-btn .btn-icon {
-    background: rgba(37, 211, 102, 0.18);
-    color: #25D366;
-    border: 1px solid rgba(37, 211, 102, 0.3);
-}
-
-.whatsapp-btn .arrow-icon {
-    color: #25D366;
-}
-
-/* 2) زر إنستغرام العصري - ظل وردي جذاب */
-.instagram-btn {
-    background: linear-gradient(135deg, rgba(225, 48, 108, 0.18) 0%, rgba(45, 18, 36, 0.88) 100%);
-    border: 1.5px solid rgba(225, 48, 108, 0.55);
-    box-shadow: 
-        0 12px 28px rgba(0, 0, 0, 0.45),
-        0 6px 16px rgba(225, 48, 108, 0.25);
-}
-
-.instagram-btn .btn-icon {
-    background: rgba(225, 48, 108, 0.18);
-    color: #e1306c;
-    border: 1px solid rgba(225, 48, 108, 0.3);
-}
-
-.instagram-btn .arrow-icon {
-    color: #e1306c;
-}
-
-/* 3) زر فيسبوك العصري - ظل أزرق ملكي */
-.facebook-btn {
-    background: linear-gradient(135deg, rgba(24, 119, 242, 0.16) 0%, rgba(16, 28, 48, 0.88) 100%);
-    border: 1.5px solid rgba(24, 119, 242, 0.55);
-    box-shadow: 
-        0 12px 28px rgba(0, 0, 0, 0.45),
-        0 6px 16px rgba(24, 119, 242, 0.25);
-}
-
-.facebook-btn .btn-icon {
-    background: rgba(24, 119, 242, 0.18);
-    color: #1877F2;
-    border: 1px solid rgba(24, 119, 242, 0.3);
-}
-
-.facebook-btn .arrow-icon {
-    color: #1877F2;
-}
-
-/* تفاعل اللمس على الهواتف */
-.modern-btn:active {
-    transform: scale(0.98);
-}
-
-/* ==========================================================================
-   9. قسم فروع المحل
-   ========================================================================== */
-.branches-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+.hour-item.active-today {
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.35);
 }
 
 .branches-count {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    color: var(--gold-primary);
-    background: rgba(212, 175, 55, 0.12);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    padding: 3px 11px;
-    border-radius: 20px;
+    color: #7c5c19;
+    background: rgba(212, 175, 55, 0.16);
+    padding: 2px 10px;
+    border-radius: 999px;
 }
 
 .branches-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 8px;
 }
 
-.branch-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(212, 175, 55, 0.18);
-    padding: 14px 18px;
-    border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-    transition: var(--transition-smooth);
-}
-
-.branch-icon-box {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: rgba(212, 175, 55, 0.12);
-    color: var(--gold-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-    border: 1px solid rgba(212, 175, 55, 0.28);
-}
-
-.branch-info {
+.branch-row {
     display: flex;
     flex-direction: column;
     text-align: right;
-    flex: 1;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: rgba(251, 242, 245, 0.7);
+    border: 1px solid rgba(18, 16, 22, 0.04);
 }
 
 .branch-name {
-    color: var(--gold-light);
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 2px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-dark);
 }
 
 .branch-location {
-    color: var(--text-light);
-    font-size: 13px;
-    line-height: 1.4;
+    font-size: 12.5px;
+    color: var(--text-body);
+    margin-top: 2px;
+    line-height: 1.45;
 }
 
 .loading-skeleton {
+    font-size: 13px;
     color: var(--text-muted);
-    font-style: italic;
     text-align: center;
-    padding: 16px !important;
-    justify-content: center !important;
+    padding: 8px;
 }
 
 /* ==========================================================================
-   10. زر مشاركة رابط المحل في الأسفل تحت الفروع
+   8. أزرار أسفل الواجهة (مشاركة رابط المحل + التذييل)
    ========================================================================== */
-.share-bottom-wrapper {
+.bottom-pills {
     width: 100%;
-    margin-top: 2px;
-}
-
-.modern-share-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 22px;
-    border-radius: var(--radius-btn);
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(30, 18, 48, 0.95) 100%);
-    border: 1.5px solid rgba(212, 175, 55, 0.45);
-    box-shadow: 
-        0 14px 34px rgba(0, 0, 0, 0.5),
-        0 6px 18px rgba(212, 175, 55, 0.22);
-    color: var(--text-white);
-    cursor: pointer;
-    transition: var(--transition-smooth);
-    user-select: none;
-}
-
-.share-btn-content {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-align: right;
-}
-
-.share-icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: rgba(212, 175, 55, 0.2);
-    border: 1px solid var(--gold-primary);
-    color: var(--gold-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-}
-
-.share-btn-text {
+    padding: 18px 24px 0;
     display: flex;
     flex-direction: column;
-}
-
-.share-btn-title {
-    color: var(--gold-light);
-    font-size: 16px;
-    font-weight: 800;
-}
-
-.share-btn-subtitle {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin-top: 2px;
-}
-
-.share-action-pill {
-    display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 8px 16px;
-    border-radius: 20px;
-    background: rgba(212, 175, 55, 0.18);
-    border: 1px solid var(--gold-primary);
-    color: var(--gold-light);
-    font-size: 13px;
-    font-weight: 700;
-    flex-shrink: 0;
-    transition: var(--transition-smooth);
+    gap: 12px;
 }
 
-.modern-share-btn:active {
-    transform: scale(0.98);
+.bottom-pill-btn {
+    width: 100%;
+    max-width: 300px;
+    height: 46px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(18, 16, 22, 0.06);
+    color: var(--text-dark);
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-pill);
+    transition: var(--transition);
+}
+
+.bottom-pill-btn:active {
+    transform: scale(0.97);
+}
+
+.brand-foot-pill {
+    padding: 7px 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(18, 16, 22, 0.05);
+    color: var(--text-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
 }
 
 /* ==========================================================================
-   11. التذييل وإشعار النسخ (Toast)
+   9. إشعار النسخ والحفظ (Toast)
    ========================================================================== */
-.site-footer {
-    text-align: center;
-    padding: 24px 15px 30px 15px;
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
 .toast {
     position: fixed;
     bottom: -70px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(26, 17, 43, 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--gold-light);
-    border: 1px solid var(--gold-primary);
-    padding: 12px 24px;
-    border-radius: 30px;
-    font-size: 14px;
+    background: #141118;
+    color: #ffffff;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 13.5px;
     font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.2);
-    transition: bottom 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    gap: 9px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: bottom 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     z-index: 1000;
     pointer-events: none;
     white-space: nowrap;
@@ -873,218 +543,105 @@ body {
 
 .toast i {
     color: #22c55e;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .toast.show {
-    bottom: max(25px, env(safe-area-inset-bottom));
+    bottom: max(22px, env(safe-area-inset-bottom));
 }
 
 /* ==========================================================================
-   12. تحسينات التفاعل للماوس (Desktop Hover)
+   10. تفاعلات الماوس على اللابتوب والشاشات الكبيرة
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
-    .whatsapp-btn:hover {
-        transform: translateY(-4px);
-        border-color: #25D366;
-        box-shadow: 
-            0 18px 36px rgba(0, 0, 0, 0.55),
-            0 10px 24px rgba(37, 211, 102, 0.4);
+    .top-share-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .whatsapp-btn:hover .arrow-icon {
-        transform: translateX(-5px);
+    .save-contact-btn:hover {
+        background-color: #1f1c24;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(10, 10, 13, 0.3);
     }
 
-    .instagram-btn:hover {
-        transform: translateY(-4px);
-        border-color: #e1306c;
-        box-shadow: 
-            0 18px 36px rgba(0, 0, 0, 0.55),
-            0 10px 24px rgba(225, 48, 108, 0.4);
+    .app-icon-item:hover .app-tile {
+        transform: translateY(-4px) scale(1.04);
     }
 
-    .instagram-btn:hover .arrow-icon {
-        transform: translateX(-5px);
+    .tile-phone:hover {
+        box-shadow: 0 14px 26px rgba(25, 199, 66, 0.42);
     }
 
-    .facebook-btn:hover {
-        transform: translateY(-4px);
-        border-color: #1877F2;
-        box-shadow: 
-            0 18px 36px rgba(0, 0, 0, 0.55),
-            0 10px 24px rgba(24, 119, 242, 0.4);
+    .tile-whatsapp:hover {
+        box-shadow: 0 14px 26px rgba(18, 189, 58, 0.42);
     }
 
-    .facebook-btn:hover .arrow-icon {
-        transform: translateX(-5px);
+    .tile-facebook:hover {
+        box-shadow: 0 14px 26px rgba(9, 102, 226, 0.42);
     }
 
-    .branch-card:hover {
-        background: rgba(255, 255, 255, 0.05);
-        border-color: rgba(212, 175, 55, 0.45);
-        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(212, 175, 55, 0.18);
-        transform: translateY(-2.5px);
+    .tile-instagram:hover {
+        box-shadow: 0 14px 26px rgba(214, 36, 159, 0.42);
     }
 
-    .modern-share-btn:hover {
-        transform: translateY(-4px);
-        border-color: var(--gold-light);
-        box-shadow: 
-            0 20px 42px rgba(0, 0, 0, 0.6),
-            0 10px 28px rgba(212, 175, 55, 0.38);
-    }
-
-    .modern-share-btn:hover .share-action-pill {
-        background: var(--gold-primary);
-        color: #0f0a17;
-    }
-
-    .logo-wrapper:hover .boutique-logo-icon {
-        transform: scale(1.05);
-        box-shadow: 0 0 35px rgba(212, 175, 55, 0.45);
+    .bottom-pill-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.13);
     }
 }
 
 /* ==========================================================================
-   13. التوافق المتقدم مع الشاشات (Responsive Breakpoints)
+   11. التجاوب مع شاشات اللابتوب والتابلت والهواتف الصغيرة
    ========================================================================== */
+@media (min-width: 600px) {
+    .card-page {
+        padding: 28px 16px;
+        align-items: center;
+    }
 
-/* أ) الهواتف العادية (Mobile Screens < 768px) */
-@media (max-width: 767px) {
-    .site-wrapper {
+    .single-card {
         max-width: 480px;
+        min-height: auto;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(34, 16, 28, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        padding-bottom: 32px;
     }
 
-    .desktop-navbar {
-        display: none !important;
-    }
-
-    .mobile-only {
-        display: inline-flex;
-    }
-
-    .modern-share-btn {
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
-        text-align: center;
-        padding: 16px 14px;
-    }
-
-    .share-btn-content {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 8px;
-    }
-
-    .share-action-pill {
-        width: 100%;
-        justify-content: center;
+    .cover-banner {
+        height: 155px;
     }
 }
 
-/* ب) شاشات التابلت (768px إلى 991px) */
-@media (min-width: 768px) and (max-width: 991px) {
-    .site-wrapper {
-        max-width: 720px;
-        padding-top: 30px;
+@media (max-width: 360px) {
+    .identity-section,
+    .primary-cta-wrap,
+    .info-panels,
+    .bottom-pills {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 
-    .branches-list {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-}
-
-/* ج) شاشات اللابتوب والكمبيوتر المكتبي (992px وما فوق) */
-@media (min-width: 992px) {
-    .desktop-navbar {
-        display: block;
-    }
-
-    .mobile-only {
-        display: none !important;
-    }
-
-    .site-wrapper {
-        max-width: 1180px;
-        padding-top: 35px;
-        padding-bottom: 50px;
-    }
-
-    /* تحويل التخطيط إلى عمودين عريضين يملآن الشاشة */
-    .portal-grid {
-        display: grid;
-        grid-template-columns: 370px 1fr;
-        gap: 28px;
-        align-items: start;
-    }
-
-    .profile-card {
-        position: sticky;
-        top: 90px;
-        padding: 28px 24px;
-    }
-
-    .profile-header h1 {
-        font-size: 26px;
-    }
-
-    .links-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-    }
-
-    .modern-btn {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 22px 14px;
-        gap: 12px;
-        min-height: 155px;
-        justify-content: center;
-    }
-
-    .modern-btn .btn-info {
-        text-align: center;
-        margin: 0;
-    }
-
-    .modern-btn .btn-text {
-        font-size: 15.5px;
-    }
-
-    .modern-btn .btn-desc {
-        font-size: 12px;
-    }
-
-    .modern-btn .arrow-icon {
-        display: none;
-    }
-
-    .branches-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    .social-apps-grid {
         gap: 14px;
     }
 
-    .branch-card {
-        padding: 16px 18px;
+    .app-icon-item {
+        width: 64px;
     }
-}
 
-/* حركة انسيابية للظهور */
-@keyframes fadeInCard {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
+    .app-tile {
+        width: 58px;
+        height: 58px;
+        font-size: 27px;
+        border-radius: 16px;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .hour-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
     }
 }
